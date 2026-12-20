@@ -23,10 +23,16 @@
 เหตุผล: จากส่วนที่ 3 ข้อบกพร่องคือ networking gateway รับภาระสูงผิดปกติ (elevated load) แล้วหยุดตอบสนอง ซึ่งเป็นปัญหาเรื่องความสามารถรองรับโหลดของระบบทั้งชุด ไม่ใช่ความผิดพลาดของโค้ดในฟังก์ชันใดฟังก์ชันหนึ่ง การทดสอบในห้อง lab ใช้ hardware ต่างจากระบบจริง จึงไม่สะท้อนพฤติกรรมจริงและไม่พบปัญหานี้ ซึ่งตรงกับหน้าที่ของ System Testing ที่ต้องตรวจสอบระบบให้เป็นไปตามข้อกำหนดด้านสมรรถนะ (System Requirements/Architecture) ในสภาพแวดล้อมที่ใกล้เคียงการใช้งานจริง
 
 ## 5 การทดสอบระดับใดควรจับได้
+- System Testing: ควรตรวจพบปัญหามากที่สุด โดยทำ Load Testing และ Stress Testing จำลองผู้ใช้งานจำนวนมาก เพื่อดูว่า Networking Gateway รองรับภาระงานสูงได้หรือไม่
+- Integration Testing: ทดสอบการทำงานร่วมกันระหว่าง Networking Gateway และ Exchange Online เพื่อป้องกันปัญหาจากการส่งต่อภาระงานระหว่างระบบ
+-  Unit Testing: ทดสอบโค้ดแต่ละส่วน โดยเฉพาะการจัดการทรัพยากรและการทำงานพร้อมกัน เพื่อค้นหาข้อผิดพลาดภายในโปรแกรม
 
 รอเขียน
 
 ## แหล่งอ้างอิงและการใช้ AI
-บีบีซีไทย. (2026, 13 พฤศจิกายน). ระบบไมโครซอฟท์ล่ม ส่งผลกระทบคนนับแสนทั่วโลก มีสาเหตุมาจากอะไร? https://www.bbc.com/thai/articles/cmn4ky7wkee3o <br>
-Office Watch. (2026, 16 พฤศจิกายน). Microsoft 365 outage: what went wrong, in plain English. https://office-watch.com/2026/microsoft-365-outage-explained/ <br>
-CNBC. (2026, 1 ธันวาคม). Microsoft Outlook outage could cost nearly $500 million in lost revenue, exec says. https://www.cnbc.com/2026/12/01/microsoft-outlook-outage-revenue-impact.html <br>
+-บีบีซีไทย. (2026, 13 พฤศจิกายน). ระบบไมโครซอฟท์ล่ม ส่งผลกระทบคนนับแสนทั่วโลก มีสาเหตุมาจากอะไร? https://www.bbc.com/thai/articles/cmn4ky7wkee3o <br>
+-Office Watch. (2026, 16 พฤศจิกายน). Microsoft 365 outage: what went wrong, in plain English. https://office-watch.com/2026/microsoft-365-outage-explained/ <br>
+-CNBC. (2026, 1 ธันวาคม). Microsoft Outlook outage could cost nearly $500 million in lost revenue, exec says. https://www.cnbc.com/2026/12/01/microsoft-outlook-outage-revenue-impact.html <br>
+-เอกสารประกอบการเรียน. (2569). Introduction และ Test Process. เอกสารประกอบรายวิชา Software Testing, หน้า 8 และ 22–30
+การใช้ AI
+-ใช้ ChatGPT (OpenAI) เป็นเครื่องมือช่วยในการค้นคว้าข้อมูลเพิ่มเติม สรุปสาเหตุและผลกระทบของเหตุการณ์ วิเคราะห์ความแตกต่างระหว่าง Error, Defect และ Failure รวมถึงช่วยเชื่อมโยงเหตุการณ์กับ V-Model และระดับการทดสอบ โดยผู้จัดทำเป็นผู้พิจารณาและเรียบเรียงเนื้อหาในรายงาน
